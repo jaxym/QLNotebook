@@ -1,4 +1,5 @@
 import Foundation
+import os
 
 /// Optional user colour themes for code, in the Base16 scheme format
 /// (https://github.com/tinted-theming/home): 16 named colours, base00…base0F,
@@ -50,6 +51,8 @@ struct SyntaxTheme {
 
     // MARK: - Loading
 
+    private static let log = Logger(subsystem: "io.github.jaxym.QLNotebook", category: "theme")
+
     /// The real home folder. Inside the sandbox NSHomeDirectory() points at the
     /// extension's container, but the entitlement grants ~/.config/qlnotebook.
     static var configDirectory: URL {
@@ -68,7 +71,7 @@ struct SyntaxTheme {
             let url = dir.appendingPathComponent("\(baseName).\(ext)")
             guard let text = try? String(contentsOf: url, encoding: .utf8) else { continue }
             if let theme = parse(text) { return theme }
-            NSLog("QLNotebook: %@ is not a complete Base16 scheme; using the built-in colours", url.path)
+            log.warning("QLNotebook: \(url.path, privacy: .public) is not a complete Base16 scheme; using the built-in colours")
             return nil
         }
         return nil

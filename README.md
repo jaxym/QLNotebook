@@ -29,6 +29,29 @@ To remove it: `make uninstall`.
 Build options: the default builds for your Mac's own architecture (`ARCHS="arm64 x86_64" make` for a universal build, which needs Command Line Tools that still ship the x86_64 Swift libraries);
 `SIGN_IDENTITY="Developer ID Application: …" make` signs with a real certificate.
 
+## What the preview shows
+
+- Markdown cells as GitHub-flavoured Markdown (tables, task lists, strikethrough,
+  footnotes, raw HTML, pasted image attachments), rendered with a vendored
+  [cmark-gfm](https://github.com/github/cmark-gfm).
+- Code cells with lightweight built-in syntax highlighting (Python, R, Julia,
+  shell, SQL, C-like languages) and execution counts.
+- Outputs: text, stdout/stderr, errors (ANSI colours stripped), PNG/JPEG/GIF/SVG
+  images, HTML (e.g. pandas tables), Markdown and LaTeX.
+- LaTeX math is shown as styled TeX source: Quick Look runs no JavaScript, so
+  there is no MathJax.
+- Light and dark mode.
+
+Embedded HTML is safe to preview: scripts are stripped, and a
+Content-Security-Policy blocks scripts and every network request.
+
+## Development
+
+```sh
+make render                     # renders samples/example.ipynb to build/preview.html
+make render NB=path/to/x.ipynb  # any other notebook
+```
+
 ## Side by side with QLMarkdown
 
 macOS picks a Quick Look extension by the file's type (UTI). QLNotebook is kept
@@ -49,7 +72,10 @@ Neither extension claims the other's file types, so each handles only its own fi
 ```
 App/          host app (only carries the extension) + Info.plist with the .ipynb type
 Extension/    Quick Look extension: PreviewProvider + NotebookRenderer
-scripts/      build / install / uninstall (swiftc + lipo + codesign)
+Extension/Bridge/  C wrapper around cmark-gfm, exposed to Swift
+Vendor/cmark-gfm/  cmark-gfm 0.29.0.gfm.13 sources (BSD-2-Clause, see its COPYING)
+Tools/render/ command-line renderer for testing
+scripts/      build / install / uninstall (clang + swiftc + lipo + codesign)
 samples/      notebooks for manual testing
 ```
 

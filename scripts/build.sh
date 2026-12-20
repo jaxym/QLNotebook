@@ -16,14 +16,28 @@ SDK="$(xcrun --sdk macosx --show-sdk-path)"
 rm -rf "$APP" "$OBJ"
 mkdir -p "$APP/Contents/MacOS" "$EXT/Contents/MacOS" "$OBJ"
 
+C_INCLUDES="-IVendor/cmark-gfm/src -IVendor/cmark-gfm/extensions -IExtension/Bridge"
+SWIFT_C_INCLUDES="-Xcc -IVendor/cmark-gfm/src -Xcc -IVendor/cmark-gfm/extensions -Xcc -IExtension/Bridge"
+
 ext_bins=(); app_bins=()
 for arch in $ARCHS; do
   target="$arch-apple-macos$MIN_MACOS"
+  echo "==> Compiling cmark-gfm ($arch)"
+  mkdir -p "$OBJ/$arch"
+  c_objs=()
+  for src in Vendor/cmark-gfm/src/*.c Vendor/cmark-gfm/extensions/*.c Extension/Bridge/*.c; do
+    obj="$OBJ/$arch/$(basename "${src%.c}").o"
+    xcrun clang -target "$target" -isysroot "$SDK" -O2 -fapplication-extension \
+      -DCMARK_GFM_STATIC_DEFINE -w $C_INCLUDES -c "$src" -o "$obj"
+    c_objs+=("$obj")
+  done
+
   echo "==> Compiling extension ($arch)"
   xcrun swiftc -sdk "$SDK" -target "$target" -O -whole-module-optimization \
     -module-name QLNotebookPreview -parse-as-library -application-extension \
+    -import-objc-header Extension/Bridge/QLNotebook-Bridging.h $SWIFT_C_INCLUDES \
     -Xlinker -e -Xlinker _NSExtensionMain \
-    Extension/*.swift -o "$OBJ/QLNotebookPreview-$arch"
+    Extension/*.swift "${c_objs[@]}" -o "$OBJ/QLNotebookPreview-$arch"
   ext_bins+=("$OBJ/QLNotebookPreview-$arch")
 
   echo "==> Compiling host app ($arch)"

@@ -1,0 +1,23 @@
+# QLNotebook's built-in light code colours as a Base16 scheme.
+# Copy and edit it, then: make theme THEME=themes/my-theme.yaml
+system: "base16"
+name: "QLNotebook Light"
+author: "QLNotebook"
+variant: "light"
+palette:
+  base00: "#f5f5f7"   # code background
+  base01: "#e8e8ed"
+  base02: "#d2d2d7"   # code border
+  base03: "#5d6c79"   # comments
+  base04: "#6e6e73"
+  base05: "#1d1d1f"   # plain code text
+  base06: "#111113"
+  base07: "#000000"
+  base08: "#b3261e"
+  base09: "#1c00cf"   # numbers
+  base0A: "#643820"   # decorators, %magics
+  base0B: "#c41a16"   # strings
+  base0C: "#3900a0"   # builtins
+  base0D: "#0f68a0"   # function and class names
+  base0E: "#9b2393"   # keywords
+  base0F: "#8a5a00"

@@ -15,7 +15,7 @@ done
 xcrun swiftc -sdk "$SDK" -O -module-name qlnb_render \
   -import-objc-header Extension/Bridge/QLNotebook-Bridging.h \
   -Xcc -IVendor/cmark-gfm/src -Xcc -IVendor/cmark-gfm/extensions -Xcc -IExtension/Bridge \
-  Tools/render/main.swift Extension/NotebookRenderer.swift Extension/Markdown.swift Extension/Highlighter.swift \
+  Tools/render/main.swift Extension/NotebookRenderer.swift Extension/Markdown.swift Extension/Highlighter.swift Extension/SyntaxTheme.swift \
   "${objs[@]}" -o build/qlnb-render
 rm -rf "$OBJ"
 echo "==> Built build/qlnb-render"

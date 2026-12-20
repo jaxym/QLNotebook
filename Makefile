@@ -1,4 +1,4 @@
-.PHONY: all build install uninstall preview render clean
+.PHONY: all build install uninstall preview render theme theme-reset clean
 
 all: build
 
@@ -19,6 +19,18 @@ preview:
 render:
 	bash scripts/render-tool.sh
 	build/qlnb-render $(or $(NB),samples/example.ipynb) build/preview.html
+
+# Sets a Base16 colour scheme for code: make theme THEME=file.yaml [MODE=light|dark]
+theme:
+	@test -n "$(THEME)" || { echo "usage: make theme THEME=path/to/scheme.yaml [MODE=light|dark]"; exit 1; }
+	mkdir -p ~/.config/qlnotebook
+	cp "$(THEME)" ~/.config/qlnotebook/theme$(if $(MODE),-$(MODE)).yaml
+	qlmanage -r cache >/dev/null 2>&1 || true
+
+# Back to the built-in colours.
+theme-reset:
+	rm -f ~/.config/qlnotebook/theme*.yaml ~/.config/qlnotebook/theme*.yml
+	qlmanage -r cache >/dev/null 2>&1 || true
 
 clean:
 	rm -rf build

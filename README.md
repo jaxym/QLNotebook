@@ -45,6 +45,28 @@ Build options: the default builds for your Mac's own architecture (`ARCHS="arm64
 Embedded HTML is safe to preview: scripts are stripped, and a
 Content-Security-Policy blocks scripts and every network request.
 
+## Code colour themes
+
+Code colours can be replaced with any [Base16](https://github.com/tinted-theming/home)
+scheme, a standard YAML format with 16 named colours. Hundreds of ready-made
+schemes are in [tinted-theming/schemes](https://github.com/tinted-theming/schemes)
+(the `base16/` folder); `themes/` has the built-in colours as a starting point.
+
+```sh
+make theme THEME=path/to/scheme.yaml              # light and dark mode
+make theme THEME=path/to/light.yaml MODE=light    # only in light mode
+make theme THEME=path/to/dark.yaml MODE=dark      # only in dark mode
+make theme-reset                                  # built-in colours again
+```
+
+This copies the file to `~/.config/qlnotebook/` (`theme.yaml`, `theme-light.yaml`,
+`theme-dark.yaml`), the one folder the sandboxed extension may read. The theme
+colours code cells and fenced code blocks; `base00` is the background, `base05`
+the text, `base03` comments, `base0E` keywords, `base0B` strings, `base09` numbers,
+`base0D` function names, `base0C` builtins and `base0A` decorators and magics.
+If a file is missing any of these, the built-in colours are used. Quick Look may
+show a cached preview until the file is reselected.
+
 ## Development
 
 ```sh

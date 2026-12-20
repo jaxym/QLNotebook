@@ -1,0 +1,22 @@
+# QLNotebook's built-in dark code colours as a Base16 scheme.
+system: "base16"
+name: "QLNotebook Dark"
+author: "QLNotebook"
+variant: "dark"
+palette:
+  base00: "#2a2a2c"   # code background
+  base01: "#323234"
+  base02: "#3a3a3c"   # code border
+  base03: "#7f8c98"   # comments
+  base04: "#98989d"
+  base05: "#e8e8ed"   # plain code text
+  base06: "#f2f2f7"
+  base07: "#ffffff"
+  base08: "#ff8a80"
+  base09: "#d9c97c"   # numbers
+  base0A: "#fd8f3f"   # decorators, %magics
+  base0B: "#ff8170"   # strings
+  base0C: "#b281eb"   # builtins
+  base0D: "#6bdfff"   # function and class names
+  base0E: "#ff7ab2"   # keywords
+  base0F: "#c08b30"

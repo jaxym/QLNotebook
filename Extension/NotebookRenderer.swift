@@ -156,7 +156,8 @@ enum NotebookRenderer {
         <html><head><meta charset="utf-8">
         <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:">
         <title>\(escape(title))</title>
-        <style>\(css)</style>
+        <style>\(css)
+        \(SyntaxTheme.userCSS())</style>
         </head><body>
         <header><span class="title">\(escape(title))</span> <span class="meta">\(escape(header))</span></header>
         <main>
@@ -187,7 +188,8 @@ enum NotebookRenderer {
               color: var(--muted); font: 12px ui-monospace, Menlo, monospace; }
     pre { margin: 0; padding: 8px 10px; white-space: pre-wrap; word-break: break-word;
           font: 12.5px/1.45 ui-monospace, Menlo, monospace; }
-    pre.source { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; }
+    :root { --src-bg: var(--code-bg); --src-border: var(--border); --src-fg: var(--fg); }
+    pre.source { background: var(--src-bg); color: var(--src-fg); border: 1px solid var(--src-border); border-radius: 6px; }
     .outputs { margin-top: 4px; }
     pre.stderr { background: var(--err-bg); }
     pre.error { background: var(--err-bg); color: var(--err-fg); border-radius: 6px; }

@@ -13,6 +13,9 @@ enum Markdown {
             defer { free(out) }
             return String(cString: out)
         }
+        // cmark-gfm's tagfilter escapes <script> into visible text; drop it entirely.
+        html = filteredScript.stringByReplacingMatches(
+            in: html, range: NSRange(html.startIndex..., in: html), withTemplate: "")
         html = restoreMath(html, math)
         html = highlightCodeBlocks(html)
         if let attachments, !attachments.isEmpty {
@@ -20,6 +23,9 @@ enum Markdown {
         }
         return html
     }
+
+    private static let filteredScript = try! NSRegularExpression(
+        pattern: #"&lt;script\b[\s\S]*?&lt;/script\s*>\n?"#, options: [.caseInsensitive])
 
     // MARK: - Math
 
